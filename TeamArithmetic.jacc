@@ -1,0 +1,24 @@
+// Calculator grammar supporting five arithmetic operators.
+
+%token NUMBER
+%start Expr
+
+%%
+
+Expr : Expr '+' Term
+     | Expr '-' Term
+     | Term
+     ;
+
+Term : Term '*' Power
+     | Term '/' Power
+     | Power
+     ;
+
+Power : Factor '^' Power
+      | Factor
+      ;
+
+Factor : NUMBER
+       | '(' Expr ')'
+       ;
